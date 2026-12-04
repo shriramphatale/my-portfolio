@@ -1,32 +1,24 @@
 import React from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { BarChart2, FileText, Image, Zap } from 'lucide-react';
 import {
-  siBaseui,
-  siBun,
   siClaude,
   siCursor,
   siDocker,
-  siExpo,
-  siFigma,
+  siExpress,
   siGit,
   siGithub,
   siGooglegemini,
   siJavascript,
-  siMobxstatetree,
   siMongodb,
-  siNextdotjs,
-  siNginx,
   siNodedotjs,
-  siPostgresql,
-  siPosthog,
   siPython,
-  siRadixui,
+  siQdrant,
   siReact,
   siRedis,
+  siRedux,
   siShadcnui,
+  siSocketdotio,
   siTailwindcss,
-  siTanstack,
   siTypescript,
   siVercel,
 } from 'simple-icons';
@@ -36,7 +28,7 @@ import { SectionHeading } from './SectionHeading';
 
 type StackIconEntry =
   | { kind: 'simple'; path: string }
-  | { kind: 'asset'; src: string }
+  | { kind: 'asset'; src: string; preserveDetail?: boolean; scaleClass?: string }
   | { kind: 'lucide'; Icon: LucideIcon };
 
 const STACK_ICON_MAP: Record<string, StackIconEntry> = {
@@ -44,21 +36,20 @@ const STACK_ICON_MAP: Record<string, StackIconEntry> = {
   JavaScript: { kind: 'simple', path: siJavascript.path },
   Python: { kind: 'simple', path: siPython.path },
   React: { kind: 'simple', path: siReact.path },
-  'Next.js': { kind: 'simple', path: siNextdotjs.path },
   'Tailwind CSS': { kind: 'simple', path: siTailwindcss.path },
   'shadcn/ui': { kind: 'simple', path: siShadcnui.path },
-  'Radix UI': { kind: 'simple', path: siRadixui.path },
-  'Base UI': { kind: 'simple', path: siBaseui.path },
-  Motion: { kind: 'lucide', Icon: Zap },
-  Expo: { kind: 'simple', path: siExpo.path },
-  TanStack: { kind: 'simple', path: siTanstack.path },
-  'MobX-State-Tree': { kind: 'simple', path: siMobxstatetree.path },
+  Redux: { kind: 'simple', path: siRedux.path },
+  Zustand: {
+    kind: 'asset',
+    src: `${import.meta.env.BASE_URL}icons/zustand.svg`,
+    preserveDetail: true,
+  },
   'Node.js': { kind: 'simple', path: siNodedotjs.path },
-  Bun: { kind: 'simple', path: siBun.path },
-  PostgreSQL: { kind: 'simple', path: siPostgresql.path },
+  'Express.js': { kind: 'simple', path: siExpress.path },
   MongoDB: { kind: 'simple', path: siMongodb.path },
   Redis: { kind: 'simple', path: siRedis.path },
-  nginx: { kind: 'simple', path: siNginx.path },
+  Qdrant: { kind: 'simple', path: siQdrant.path },
+  'Socket.IO': { kind: 'simple', path: siSocketdotio.path },
   Claude: { kind: 'simple', path: siClaude.path },
   Cursor: { kind: 'simple', path: siCursor.path },
   Gemini: { kind: 'simple', path: siGooglegemini.path },
@@ -67,11 +58,11 @@ const STACK_ICON_MAP: Record<string, StackIconEntry> = {
   GitHub: { kind: 'simple', path: siGithub.path },
   Docker: { kind: 'simple', path: siDocker.path },
   Vercel: { kind: 'simple', path: siVercel.path },
-  OpenPanel: { kind: 'lucide', Icon: BarChart2 },
-  PostHog: { kind: 'simple', path: siPosthog.path },
-  Figma: { kind: 'simple', path: siFigma.path },
-  Paper: { kind: 'lucide', Icon: FileText },
-  Photoshop: { kind: 'lucide', Icon: Image },
+  BullMQ: {
+    kind: 'asset',
+    src: `${import.meta.env.BASE_URL}icons/bullmq.svg`,
+    scaleClass: 'scale-[1.15]',
+  },
 };
 
 const StackTechIcon: React.FC<{ name: string; isDark: boolean }> = ({ name, isDark }) => {
@@ -92,15 +83,18 @@ const StackTechIcon: React.FC<{ name: string; isDark: boolean }> = ({ name, isDa
   }
 
   if (entry.kind === 'asset') {
+    const toneClass = entry.preserveDetail
+      ? 'grayscale opacity-85'
+      : isDark
+        ? 'brightness-0 invert opacity-75'
+        : 'brightness-0 opacity-70';
     return (
       <img
         src={entry.src}
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className={`w-3.5 h-3.5 shrink-0 object-contain select-none ${
-          isDark ? 'brightness-0 invert opacity-75' : 'brightness-0 opacity-70'
-        }`}
+        className={`w-3.5 h-3.5 shrink-0 object-contain select-none ${toneClass} ${entry.scaleClass ?? ''}`}
       />
     );
   }

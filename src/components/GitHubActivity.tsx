@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
-import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 interface ActivityItem {
@@ -48,7 +47,10 @@ export const GitHubActivity: React.FC = () => {
   };
 
   return (
-    <section id="github-activity" className="w-full">
+    <section
+      id="github-activity"
+      className="w-full transition-none! animate-none! [&_*]:transition-none! [&_*]:animate-none!"
+    >
       {/* Structural Section Header Bar (aligned with portfolio section headings) */}
       <div className="w-full border-b border-[#242426]">
         <div className="max-w-[900px] mx-auto border-x border-[#242426] bg-[#090909] pt-2 pb-2 px-6">
@@ -71,13 +73,7 @@ export const GitHubActivity: React.FC = () => {
       {/* Structural Content Grid (Sitting flush inside main vertical rails) */}
       <div className="w-full">
         <div className="max-w-[900px] mx-auto border-x border-[#242426] bg-[#090909] p-6 py-4 ">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="w-full space-y-4"
-          >
+          <div className="w-full space-y-4">
             {/* Heatmap Area: 100% full width, no horizontal scrollbar, fluid SVG scaling, top padding to prevent label clipping */}
             <div className="w-full flex justify-center pt-2.5 pb-1 text-zinc-500 overflow-visible [&_svg]:w-full [&_svg]:h-auto [&_svg]:max-w-full [&_svg]:overflow-visible">
               <GitHubCalendar
@@ -94,7 +90,7 @@ export const GitHubActivity: React.FC = () => {
                 transformData={handleTransformData}
                 renderBlock={(block, activity) => {
                   return React.cloneElement(block, {
-                    className: `${block.props.className || ''} transition-opacity duration-150 hover:opacity-75 cursor-pointer`,
+                    className: `${block.props.className || ''} hover:opacity-75 cursor-pointer`,
                     onMouseEnter: (e: React.MouseEvent<SVGRectElement>) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       setHoveredDay({
@@ -135,7 +131,7 @@ export const GitHubActivity: React.FC = () => {
                   {activeColorScale.map((color, idx) => (
                     <div
                       key={idx}
-                      className="w-3 h-3 rounded-[3px] border border-zinc-300 dark:border-zinc-800/80 transition-colors duration-200"
+                      className="w-3 h-3 rounded-[3px] border border-zinc-300 dark:border-zinc-800/80"
                       style={{ backgroundColor: color }}
                     />
                   ))}
@@ -143,21 +139,21 @@ export const GitHubActivity: React.FC = () => {
                 <span>More active</span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Floating Theme-Aware High-Contrast Tooltip */}
       {hoveredDay && (
         <div
-          className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-full transition-all duration-75"
+          className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-full"
           style={{
             left: `${hoveredDay.x}px`,
             top: `${hoveredDay.y - 8}px`,
           }}
         >
           <div
-            className={`relative text-xs px-2.5 py-1 rounded shadow-xl whitespace-nowrap font-mono select-none transition-colors ${
+            className={`relative text-xs px-2.5 py-1 rounded shadow-xl whitespace-nowrap font-mono select-none ${
               isDark
                 ? 'bg-zinc-900 text-zinc-100 border border-zinc-700'
                 : 'bg-zinc-900 text-white border border-zinc-800 shadow-lg'

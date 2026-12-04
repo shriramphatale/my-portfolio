@@ -345,6 +345,15 @@ html.light ::-webkit-scrollbar-thumb:hover {
   fill: #141416 !important;
 }
 
+/* Disable all transitions and animations strictly within the GitHub Activity section */
+#github-activity,
+#github-activity *,
+#github-activity *::before,
+#github-activity *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
 .profile-pic {
   width: 90px;
   height: 90px;
