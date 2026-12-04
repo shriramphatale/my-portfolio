@@ -271,23 +271,19 @@ export const portfolioConfig: PortfolioConfig = {
     {
       number: "02",
       category: "Frontend",
-      skills: [
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "Radix UI",
-        "Base UI",
-        "Motion",
-        "Expo",
-        "TanStack",
-        "MobX-State-Tree",
-      ],
+      skills: ["React", "Tailwind CSS", "shadcn/ui", "Redux", "Zustand"],
     },
     {
       number: "03",
       category: "Backend & Database",
-      skills: ["Node.js", "Bun", "PostgreSQL", "MongoDB", "Redis", "nginx"],
+      skills: [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Redis",
+        "Qdrant",
+        "Socket.IO",
+      ],
     },
     {
       number: "04",
@@ -301,17 +297,8 @@ export const portfolioConfig: PortfolioConfig = {
         "GitHub",
         "Docker",
         "Vercel",
+        "BullMQ",
       ],
-    },
-    {
-      number: "05",
-      category: "Analytics",
-      skills: ["OpenPanel", "PostHog"],
-    },
-    {
-      number: "06",
-      category: "Design",
-      skills: ["Figma", "Paper", "Photoshop"],
     },
   ],
   contact: {
